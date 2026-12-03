@@ -1,0 +1,142 @@
+{
+  "accepted_cooled_draw_replay": {
+    "draw_order": "ascending cooling_time; one Dirichlet draw for each uncertain run; exact runs consume no random draw",
+    "generator": "numpy.random.default_rng",
+    "numpy_version": "1.26.4",
+    "schema_version": 1,
+    "seed_column": "sampling_diagnostics.csv:proposal_seed"
+  },
+  "cold_temperature": 230.0,
+  "command": [
+    "python",
+    "thermodynamic_inference.py",
+    "--cooled",
+    "example_datasets/trp_cage_high_probability/cooled_distributions.csv",
+    "--hot-temperature",
+    "277",
+    "--cold-temperature",
+    "230",
+    "--n-samples",
+    "100000",
+    "--workers",
+    "8",
+    "--output-dir",
+    "example_datasets/trp_cage_high_probability/recovery_outputs",
+    "--overwrite"
+  ],
+  "confidence_interval_fit": {
+    "details_file": "uncertainty_model_summary.csv",
+    "maximum_modeled_to_input_width_ratio": 1.4473228660189519,
+    "minimum_modeled_to_input_width_ratio": 0.17979307596164046
+  },
+  "confidence_interval_model": "Dirichlet approximation from total marginal 95% interval widths; asymmetry is not otherwise modeled",
+  "cooled_input_file": "example_datasets/trp_cage_high_probability/cooled_distributions.csv",
+  "cooled_input_sha256": "05c34bf6ff2b391f3030c7230dc4c47d238c7b5d52ea0f910e04185f668da998",
+  "cooling_distribution_count": 7,
+  "cooling_times": [
+    8.0,
+    18.0,
+    80.0,
+    180.0,
+    800.0,
+    1800.0,
+    8000.0
+  ],
+  "entropy_bound": 2.302585092994046,
+  "entropy_gauge": "minimum and maximum centered symmetrically about zero",
+  "entropy_units": "k_B",
+  "estimator": {
+    "estimator": "center",
+    "selected_sample_count": 100000,
+    "selected_sample_fraction": 1.0,
+    "uncertainty_definition": "generated-sample standard deviation"
+  },
+  "hot_temperature": 277.0,
+  "method": "uncertainty_aware_random_projection",
+  "microstate_entropies_enabled": true,
+  "n_samples": 100000,
+  "numpy_version": "1.26.4",
+  "pandas_version": "2.2.2",
+  "python_version": "3.12.7 | packaged by Anaconda, Inc. | (main, Oct  4 2024, 08:22:19) [Clang 14.0.6 ]",
+  "sampling": {
+    "elapsed_seconds": 33.436549500002,
+    "mean_cooled_trajectory_anchor_available": true,
+    "projection_chunk_size": 500,
+    "proposal_acceptance_fraction": 0.9995102399824086,
+    "total_proposals": 100049
+  },
+  "scientific_interpretation": "Exact-input methods sample a fixed thermodynamic feasible region. The uncertainty-aware method produces proposal-dependent random projections and is neither a uniform feasible-region sample nor a Bayesian posterior.",
+  "scipy_version": "1.13.1",
+  "script_sha256": "d0b21b56f2803b40762f6ef28ae8f3a296be0a435cba781f11085f2c7978af3c",
+  "seed": 20260814,
+  "settings": {
+    "acceptance_tolerance": 1e-09,
+    "cold_logit_weight": 0.02,
+    "constraint_buffer": 1e-08,
+    "maximum_projection_attempt_factor": 20,
+    "maximum_projection_iterations": 300,
+    "maximum_simplex_proposals": null,
+    "mcmc_burn_in": 5000,
+    "mcmc_chains": null,
+    "mcmc_thin": 5,
+    "nearest_fraction": 0.1,
+    "proposal_concentration": 200.0,
+    "qmc_batch_power": 18,
+    "requested_exact_method": "auto",
+    "simplex_threshold": 6,
+    "write_sample_csv": false
+  },
+  "state_count": 10,
+  "state_labels": [
+    "state_10",
+    "state_16",
+    "state_19",
+    "state_23",
+    "state_24",
+    "state_27",
+    "state_39",
+    "state_47",
+    "state_49",
+    "other"
+  ],
+  "temperature_ratio_beta": 1.2043478260869565,
+  "thermodynamic_constraints": {
+    "cooling_time_order": "ascending numeric cooling_time (smallest is fastest); numeric magnitudes are otherwise unused by inference",
+    "extra_probability_monotonicity": false,
+    "manuscript_equations": [
+      2,
+      3,
+      8,
+      9,
+      11,
+      12
+    ],
+    "monotonicity": [
+      "Sigma_cooling_upper_bound nondecreasing with cooling_time",
+      "Sigma_auxiliary nonincreasing with cooling_time"
+    ],
+    "second_law": [
+      "Sigma_cooling_upper_bound(tau) >= 0",
+      "Sigma_auxiliary(tau) >= 0"
+    ]
+  },
+  "uncertain_cooling_runs": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "uncertainty_projection": {
+    "global_nearest_projection_guaranteed": false,
+    "probability_target_center": "fastest cooled mean distribution",
+    "variable_entropy_method": "bounded L1 entropy linear program followed, when needed, by an anchor-dependent coarse radial scan and local refinement",
+    "zero_entropy_method": null
+  },
+  "validation": {
+    "maximum_probability_normalization_error": 4.440892098500626e-16
+  },
+  "workers": 8
+}
